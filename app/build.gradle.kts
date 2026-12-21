@@ -40,9 +40,10 @@ base {
 
 dependencies {
     compileOnly(project(":stub"))
-    implementation(libs.shizuku.api)
-    implementation(libs.shizuku.provider)
+    implementation(libs.lifecycle.runtime.ktx)
     implementation(libs.hiddenapibypass)
+    implementation(libs.porter.sdk)
+    implementation(libs.porter.sdk.shizuku.compat)
 }
 
 gradle.projectsEvaluated {

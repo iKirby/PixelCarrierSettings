@@ -11,8 +11,8 @@ import android.os.ServiceManager
 import android.telephony.CarrierConfigManager
 import android.view.MenuItem
 import android.widget.Toast
+import eu.darken.porter.sdk.Porter
 import me.ikirby.pixelutils.databinding.ActivityConfigOverridesBinding
-import rikka.shizuku.ShizukuBinderWrapper
 
 class ConfigOverridesActivity : Activity() {
 
@@ -53,14 +53,19 @@ class ConfigOverridesActivity : Activity() {
     }
 
     private fun overrideConfig(overrides: PersistableBundle?) {
+        val porterConnection = Porter.connection.value
+        if (porterConnection == null) {
+            finish()
+            return
+        }
+        val ams = IActivityManager.Stub.asInterface(
+            porterConnection.wrap(ServiceManager.getService(ACTIVITY_SERVICE))
+        )
         val args = Bundle().apply {
             putInt("subId", subId)
             putParcelable("overrides", overrides)
             putBoolean("persistent", false)
         }
-        val ams = IActivityManager.Stub.asInterface(
-            ShizukuBinderWrapper(ServiceManager.getService(ACTIVITY_SERVICE))
-        )
         ams.startInstrumentation(
             ComponentName(this, InstrumentationHelper::class.java),
             null,

@@ -1,12 +1,14 @@
 [versions]
 agp = "9.5.3"
-shizuku = "13.1.5"
+lifecycle = "2.11.1"
 hiddenapibypass = "6.2"
+porter = "+"
 
 [libraries]
-shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
-shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
+lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
 hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenapibypass" }
+porter-sdk = { group = "com.github.d4rken-org.porter-api", name = "sdk-extras", version.ref = "porter" }
+porter-sdk-shizuku-compat = { group = "com.github.d4rken-org.porter-api", name = "shizuku-compat", version.ref = "porter" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

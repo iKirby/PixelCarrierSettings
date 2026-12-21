@@ -9,7 +9,7 @@ import android.os.PersistableBundle
 import android.os.Process
 import android.os.ServiceManager
 import android.telephony.CarrierConfigManager
-import rikka.shizuku.ShizukuBinderWrapper
+import eu.darken.porter.sdk.Porter
 
 class InstrumentationHelper : Instrumentation() {
 
@@ -27,8 +27,13 @@ class InstrumentationHelper : Instrumentation() {
 
     @SuppressLint("MissingPermission")
     private fun overrideConfig(subId: Int, overrides: PersistableBundle?, persistent: Boolean) {
+        val porterConnection = Porter.connection.value
+        if (porterConnection == null) {
+            finish(0, null)
+            return
+        }
         val ams = IActivityManager.Stub.asInterface(
-            ShizukuBinderWrapper(ServiceManager.getService(Context.ACTIVITY_SERVICE))
+            porterConnection.wrap(ServiceManager.getService(Context.ACTIVITY_SERVICE))
         )
         val uid = Process.myUid()
         ams.startDelegateShellPermissionIdentity(uid, null)
