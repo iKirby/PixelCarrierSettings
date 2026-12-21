@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -37,7 +39,22 @@ base {
 }
 
 dependencies {
+    compileOnly(project(":stub"))
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
     implementation(libs.hiddenapibypass)
+}
+
+gradle.projectsEvaluated {
+    tasks.withType<KotlinCompile>().configureEach {
+        val variant = if (name.contains("Release")) "Release" else "Debug"
+        val stubJar = project(":stub").tasks.named("bundleLibCompileToJar$variant")
+        val original = libraries.from.toList()
+        libraries.setFrom(listOf(stubJar) + original)
+    }
+    tasks.withType<JavaCompile>().configureEach {
+        val variant = if (name.contains("Release")) "Release" else "Debug"
+        val stubJar = project(":stub").tasks.named("bundleLibCompileToJar$variant")
+        options.bootstrapClasspath = files(stubJar, options.bootstrapClasspath)
+    }
 }

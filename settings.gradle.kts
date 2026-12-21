@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "PixelUtils"
 include(":app")
+include(":stub")

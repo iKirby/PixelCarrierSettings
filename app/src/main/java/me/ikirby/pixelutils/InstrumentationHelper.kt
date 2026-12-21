@@ -39,16 +39,11 @@ class InstrumentationHelper : Instrumentation() {
             e.printStackTrace()
         } finally {
             try {
-                ams.stopDelegateShellPermissionIdentity()
+                ams.stopDelegateShellPermissionIdentity(uid)
             } catch (e: Throwable) {
                 e.printStackTrace()
                 try {
-                    val clazz = ams.javaClass
-                    val method = clazz.getDeclaredMethod(
-                        "stopDelegateShellPermissionIdentity",
-                        Int::class.java
-                    )
-                    method.invoke(ams, uid)
+                    ams.stopDelegateShellPermissionIdentity()
                 } catch (e: Throwable) {
                     e.printStackTrace()
                 }
