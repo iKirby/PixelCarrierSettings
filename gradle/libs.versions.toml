@@ -1,7 +1,7 @@
 [versions]
-agp = "9.4.0"
+agp = "9.5.3"
 shizuku = "13.1.5"
-hiddenapibypass = "6.1"
+hiddenapibypass = "6.2"
 
 [libraries]
 shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }

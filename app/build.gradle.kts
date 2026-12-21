@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace = "me.ikirby.pixelutils"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "me.ikirby.pixelutils"
         minSdk = 34
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 13
         versionName = "13"
     }
