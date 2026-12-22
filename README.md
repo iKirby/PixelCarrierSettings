@@ -8,8 +8,8 @@ Originally this app was made because I want to override specific configurations 
 
 ### Enable VoLTE
 
-1. Install and start [Shizuku](https://github.com/RikkaApps/Shizuku)
-2. Install this app, start it, and grant Shizuku permission
+1. Install and start [Porter](https://porter.darken.eu/) (Shizuku compatibility is included but I didn't test it)
+2. Install this app, start it, and grant Porter permission
 3. Tap on Enable VoLTE
 4. Go to system settings - Network & internet - SIMs - select the one you have enabled VoLTE for - turn on VoLTE (or 4G calling, depending on the carrier config)
 
